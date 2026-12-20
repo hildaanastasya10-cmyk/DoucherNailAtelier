@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doucher Nail Atelier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="css/style.css" rel="stylesheet">
+  <style>
+    :root {
+      --burgundy: #5e1d26;
+      --burgundy-dark: #3f1219;
+      --cream: #fbf6f2;
+      --blush: #f2e4dc;
+      --gold: #c69c6d;
+      --text: #2e201e;
+      --muted: #6e5955;
+      --border: #e5d4ca;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--cream);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    h1, h2, h3, .brand-font {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(251, 246, 242, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo { display: flex; flex-direction: column; line-height: 1.05; }
+    .logo-main { font-family: 'Cormorant Garamond', serif; font-size: 1.75rem; font-weight: 700; color: var(--burgundy); }
+    .logo-sub { font-size: 0.65rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--muted); }
+
+    nav { display: flex; gap: 24px; font-size: 0.9rem; color: var(--muted); }
+    nav a:hover { color: var(--burgundy); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid var(--burgundy);
+      transition: 0.25s ease;
+    }
+
+    .btn-primary { background: var(--burgundy); color: var(--white); }
+    .btn-primary:hover { background: var(--burgundy-dark); }
+    .btn-outline { background: transparent; color: var(--burgundy); }
+    .btn-outline:hover { background: var(--blush); }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 76px 24px; }
+    .section-tag { display: inline-block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.22em; color: var(--burgundy); margin-bottom: 10px; }
+    .section-title { font-size: clamp(2.1rem, 4vw, 3.1rem); color: var(--burgundy-dark); margin-bottom: 14px; }
+    .section-desc { color: var(--muted); max-width: 640px; }
+
+    .hero {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 48px 24px 72px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .hero h1 { font-size: clamp(2.7rem, 5vw, 4.1rem); line-height: 1.06; color: var(--burgundy-dark); margin-bottom: 18px; }
+    .hero p { color: var(--muted); font-size: 1rem; margin-bottom: 28px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 34px; }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .badge {
+      background: var(--blush);
+      color: var(--burgundy-dark);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+    }
+
+    .hero-media {
+      border-radius: 28px;
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      box-shadow: 0 24px 60px rgba(63, 18, 25, 0.14);
+    }
+
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+    .poster-card { border-radius: 22px; overflow: hidden; border: 1px solid var(--border); background: var(--white); box-shadow: 0 14px 36px rgba(46, 32, 30, 0.08); }
+    .info-stack { display: grid; gap: 18px; }
+
+    .card { background: var(--white); border: 1px solid var(--border); border-radius: 20px; padding: 24px; }
+    .card h3 { font-size: 1.55rem; color: var(--burgundy); margin-bottom: 10px; }
+    .card ul { padding-left: 18px; color: var(--muted); }
+    .card li + li { margin-top: 6px; }
+
+    .services-bg { background: var(--blush); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .services-grid { margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 20px; }
+
+    .service-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .service-thumb { aspect-ratio: 4 / 3; }
+    .service-body { padding: 18px; display: flex; flex-direction: column; flex: 1; gap: 8px; }
+    .service-body h3 { font-size: 1.4rem; color: var(--burgundy-dark); }
+    .service-body p { font-size: 0.88rem; color: var(--muted); flex: 1; }
+
+    .price-tag {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--burgundy);
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .price-list {
+      margin-top: 32px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px 40px;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .price-row strong { color: var(--burgundy-dark); font-size: 0.96rem; }
+    .price-row span { display: block; font-size: 0.82rem; color: var(--muted); }
+    .price-amount { font-weight: 600; color: var(--burgundy); white-space: nowrap; font-size: 0.95rem; }
+
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 30px; }
+    .filter-btn { padding: 8px 18px; border-radius: 999px; border: 1px solid var(--border); background: var(--white); color: var(--muted); font-size: 0.85rem; cursor: pointer; }
+    .filter-btn.active, .filter-btn:hover { background: var(--burgundy); color: var(--white); border-color: var(--burgundy); }
+
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+    .gallery-item { position: relative; border-radius: 20px; overflow: hidden; aspect-ratio: 4 / 3; cursor: pointer; border: 1px solid var(--border); }
+    .gallery-item.hidden { display: none; }
+    .gallery-caption { position: absolute; inset: auto 0 0 0; padding: 14px 16px; background: linear-gradient(transparent, rgba(34, 10, 14, 0.78)); color: var(--white); font-size: 0.86rem; }
+
+    .pillars-grid { margin-top: 34px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .pill { padding: 6px 14px; border-radius: 999px; background: var(--blush); color: var(--burgundy-dark); font-size: 0.82rem; font-weight: 500; }
+
+    .studio-grid { margin-top: 32px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px; align-items: center; }
+    .studio-photo { border-radius: 24px; overflow: hidden; aspect-ratio: 16 / 10; border: 1px solid var(--border); }
+
+    footer { background: var(--burgundy-dark); color: var(--cream); padding: 54px 24px; }
+    .footer-wrap { max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px; }
+    footer p { color: rgba(251, 246, 242, 0.78); font-size: 0.9rem; max-width: 440px; }
+
+    .modal { position: fixed; inset: 0; background: rgba(24, 9, 12, 0.72); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 100; }
+    .modal.open { display: flex; }
+    .modal-box { background: var(--cream); border-radius: 24px; max-width: 680px; width: 100%; overflow: hidden; position: relative; border: 1px solid var(--border); max-height: 92vh; overflow-y: auto; }
+    .modal-close { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 50%; border: none; background: var(--white); color: var(--burgundy-dark); font-size: 1.2rem; cursor: pointer; }
+    .modal-body { padding: 28px; }
+    .form-grid { display: grid; gap: 14px; margin-top: 16px; }
+    input, select, textarea { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--white); font-family: inherit; color: var(--text); }
+
+    .addon-list { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.88rem; color: var(--muted); }
+    .addon-list label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+    .addon-list input[type="checkbox"] { width: auto; }
+
+    .estimate-box {
+      background: var(--blush);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      color: var(--burgundy-dark);
+    }
+
+    @media (max-width: 900px) {
+      nav { display: none; }
+      .hero, .about-grid, .pillars-grid, .studio-grid, .price-list { grid-template-columns: 1fr; }
+      .hero-media { aspect-ratio: 1 / 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-wrap">
+      <a href="#" class="logo">
+        <span class="logo-main">Doucher</span>
+        <span class="logo-sub">Nail Atelier</span>
+      </a>
+      <nav>
+        <a href="#tentang">Tentang</a>
+        <a href="#layanan">Layanan</a>
+        <a href="#harga">Harga</a>
+        <a href="#galeri">Galeri</a>
+        <a href="#studio">Studio</a>
+      </nav>
+      <button class="btn btn-primary" onclick="openModal('bookingModal')">Reservasi</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <span class="section-tag">Nail Art · Care · Personal Expression</span>
+      <h1>Keanggunan &amp; Presisi di Setiap Sentuhan Kuku</h1>
+      <p>
+        Studio nail art boutique modern yang menghadirkan perawatan kuku dan desain artistik berkualitas tinggi—mulai dari <strong>Rp 100.000</strong> dengan standar higienis dan konsultasi personal.
+      </p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" onclick="openModal('bookingModal')">Booking Jadwal</button>
+        <a href="#harga" class="btn btn-outline">Lihat Daftar Harga</a>
+      </div>
+      <div class="hero-badges">
+        <span class="badge">Mulai Rp 100.000</span>
+        <span class="badge">Higienis &amp; Tersterilisasi</span>
+        <span class="badge">Konsultasi Personal</span>
+      </div>
+    </div>
+    <div class="hero-media">
+      <img src="images/g.png" alt="Eksterior butik Doucher Nail Atelier" />
+    </div>
+  </section>
+
+  <section id="tentang" class="container">
+    <span class="section-tag">Profil &amp; Ringkasan</span>
+    <h2 class="section-title">Tentang Doucher Nail Atelier</h2>
+    <div class="about-grid">
+      <div class="poster-card">
+        <img src="images/b.jpeg" alt="Ringkasan profil brand Doucher Nail Atelier" />
+      </div>
+      <div class="info-stack">
+        <div class="card">
+          <h3>Tentang Usaha</h3>
+          <p>Doucher Nail Atelier adalah studio nail art boutique yang menghadirkan layanan perawatan kuku dan nail art berkualitas tinggi dengan sentuhan artistik, personal, dan trendi.</p>
+        </div>
+        <div class="card">
+          <h3>Konsep Usaha</h3>
+          <p>Nail art studio modern dengan layanan lengkap, artistik, dan personal.</p>
+        </div>
+        <div class="card">
+          <h3>Visi</h3>
+          <p>Menjadi destinasi nail art terpercaya yang menginspirasi ekspresi diri melalui karya kuku yang kreatif dan berkualitas.</p>
+        </div>
+        <div class="card">
+          <h3>Misi</h3>
+          <ul>
+            <li>Memberikan layanan nail art yang aman, higienis, dan profesional.</li>
+            <li>Menghadirkan desain yang fashionable, custom, dan sesuai kepribadian pelanggan.</li>
+            <li>Menciptakan pengalaman perawatan kuku yang nyaman, estetik, dan berkesan.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="layanan" class="services-bg">
+    <div class="container">
+      <span class="section-tag">Menu Perawatan</span>
+      <h2 class="section-title">Layanan Kami</h2>
+      <p class="section-desc">Pilihan perawatan menyeluruh dari desain kustom hingga penguatan kuku alami.</p>
+      <div class="services-grid">
+        <article class="service-card">
+          <div class="service-thumb"><img src="images/f.jpeg" alt="Nail Art Custom dan Trendy" /></div>
+          <div class="service-body">
+            <h3>Nail Art</h3>
+            <p>Custom &amp; Trendy — detail 3D bunga, pita, mutiara, dan aksen emas.</p>
+            <div class="price-tag">Mulai Rp 185.000</div>
+          </div>
+        </article>
+        <article class="service-card">
+          <div class="service-thumb"><img src="images/e.jpeg" alt="Gel Polish tahan lama" /></div>
+          <div class="service-body">
+            <h3>Gel Polish</h3>
+            <p>Long-lasting — kilau tinggi dengan pilihan warna elegan dan tahan lama.</p>
+            <div class="price-tag">Mulai Rp 135.000</div>
+          </div>
+        </article>
+        <article class="service-card">
+          <div class="service-thumb"><img src="images/d.jpeg" alt="Nail Extension Gel dan Acrylic" /></div>
+          <div class="service-body">
+            <h3>Nail Extension</h3>
+            <p>Gel / Acrylic — bentuk presisi dengan hasil akhir natural maupun glamor.</p>
+            <div class="price-tag">Mulai Rp 240.000</div>
+          </div>
+        </article>
+        <article class="service-card">
+          <div class="service-thumb"><img src="images/h.png" alt="Nail Care manicure dan pedicure" /></div>
+          <div class="service-body">
+            <h3>Nail Care</h3>
+            <p>Manicure &amp; Pedicure — perapian kutikula dan perawatan menyeluruh.</p>
+            <div class="price-tag">Mulai Rp 100.000</div>
+          </div>
+        </article>
+        <article class="service-card">
+          <div class="service-thumb"><img src="images/c.jpeg" alt="Nail Treatment penguatan kuku" /></div>
+          <div class="service-body">
+            <h3>Nail Treatment</h3>
+            <p>Strengthening &amp; Repair — nutrisi dan pemulihan kekuatan kuku.</p>
+            <div class="price-tag">Mulai Rp 115.000</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Daftar Harga -->
+  <section id="harga" class="container">
+    <span class="section-tag">Price List</span>
+    <h2 class="section-title">Daftar Harga Layanan</h2>
+    <p class="section-desc">Harga dasar transparan mulai dari Rp 100.000 (dapat disesuaikan dengan panjang kuku dan tingkat kerumitan 3D).</p>
+    <div id="priceListContainer" class="price-list"></div>
+  </section>
+
+  <section id="galeri" class="services-bg">
+    <div class="container">
+      <span class="section-tag">Portofolio</span>
+      <h2 class="section-title">Galeri Desain &amp; Swatches</h2>
+      <p class="section-desc">Klik foto untuk melihat detail lebih besar, atau saring berdasarkan kategori.</p>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">Semua</button>
+        <button class="filter-btn" data-filter="art">3D &amp; Nail Art</button>
+        <button class="filter-btn" data-filter="polish">Gel &amp; Swatches</button>
+        <button class="filter-btn" data-filter="studio">Studio</button>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item" data-category="art" data-caption="Floral 3D &amp; Burgundy Accent (f.jpeg)">
+          <img src="images/f.jpeg" alt="Nail art bunga 3D dan burgundy" />
+          <div class="gallery-caption">Floral 3D &amp; Burgundy</div>
+        </div>
+        <div class="gallery-item" data-category="art" data-caption="Translucent Bow &amp; Pearl Detail (c.jpeg)">
+          <img src="images/c.jpeg" alt="Nail art pita transparan dan mutiara" />
+          <div class="gallery-caption">Bow &amp; Pearl Couture</div>
+        </div>
+        <div class="gallery-item" data-category="art" data-caption="Chrome Rose Gold &amp; 3D Blossom (d.jpeg)">
+          <img src="images/d.jpeg" alt="Nail art chrome dan bunga 3D" />
+          <div class="gallery-caption">Chrome &amp; 3D Blossom</div>
+        </div>
+        <div class="gallery-item" data-category="polish" data-caption="Classic Burgundy Gel Polish (e.jpeg)">
+          <img src="images/e.jpeg" alt="Aplikasi gel polish burgundy" />
+          <div class="gallery-caption">Burgundy Gel Polish</div>
+        </div>
+        <div class="gallery-item" data-category="polish" data-caption="Curated Tips &amp; Gold Tools (h.jpg)">
+          <img src="images/h.png" alt="Koleksi tips kuku dan alat emas" />
+          <div class="gallery-caption">Curated Swatches</div>
+        </div>
+        <div class="gallery-item" data-category="studio" data-caption="Interior Doucher Nail Atelier (a.jpeg)">
+          <img src="images/a.jpeg" alt="Interior studio Doucher Nail Atelier" />
+          <div class="gallery-caption">Atelier Interior</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="keunggulan" class="container">
+    <span class="section-tag">Standar Kualitas</span>
+    <h2 class="section-title">Keunggulan &amp; Identitas Brand</h2>
+    <div class="pillars-grid">
+      <div class="card">
+        <h3>Keunggulan Studio</h3>
+        <ul>
+          <li><strong>Higienis &amp; Aman:</strong> Alat disterilisasi, produk berkualitas dan terdaftar.</li>
+          <li><strong>Desain Kreatif &amp; Up-to-date:</strong> Tren global dengan sentuhan khas Doucher.</li>
+          <li><strong>Layanan Personal:</strong> Konsultasi desain sesuai gaya dan kebutuhan.</li>
+          <li><strong>Studio Nyaman &amp; Estetik:</strong> Bersih, wangi, dan Instagrammable.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Target Pasar</h3>
+        <ul>
+          <li>Remaja &amp; dewasa muda (15–35 tahun)</li>
+          <li>Profesional &amp; pekerja kantoran</li>
+          <li>Pecinta nail art dan tren kecantikan</li>
+          <li>Pelanggan yang mengutamakan kualitas, estetika, dan pengalaman premium</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Nilai &amp; Identitas Visual</h3>
+        <p>Simbol pita (ribbon) merepresentasikan keanggunan, kelembutan, dan sentuhan feminin.</p>
+        <div class="pill-row">
+          <span class="pill">Artistic</span>
+          <span class="pill">Trendy</span>
+          <span class="pill">Premium</span>
+          <span class="pill">Personal</span>
+          <span class="pill">Hygienic</span>
+          <span class="pill">Friendly</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="studio" class="services-bg">
+    <div class="container">
+      <span class="section-tag">Suasana Butik</span>
+      <h2 class="section-title">Ruang Perawatan yang Tenang</h2>
+      <div class="studio-grid">
+        <div class="studio-photo">
+          <img src="images/a.jpeg" alt="Meja manicure marmer, lampu kuningan, dan kursi velvet merah muda" />
+        </div>
+        <div class="card">
+          <h3>Pengalaman Premium</h3>
+          <p>Dirancang dengan lengkungan arsitektural hangat, tirai beludru burgundy, meja marmer, dan pencahayaan lembut agar setiap sesi perawatan terasa seperti jeda relaksasi.</p>
+          <div style="margin-top: 20px;">
+            <button class="btn btn-primary" onclick="openModal('bookingModal')">Reservasi Kursi</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-wrap">
+      <div>
+        <div class="logo-main" style="color: var(--blush);">Doucher</div>
+        <div class="logo-sub" style="color: var(--gold); margin-bottom: 10px;">Nail Atelier</div>
+        <p>Nail Art · Care · Personal Expression. Paket perawatan mulai dari Rp 100.000.</p>
+      </div>
+      <div>
+        <p><strong>Jam Operasional:</strong> Setiap Hari, 10.00 – 20.00 WIB</p>
+        <p style="margin-top: 6px;"><strong>Reservasi:</strong> Konsultasi &amp; janji temu via formulir online.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="lightboxModal" class="modal" onclick="closeOnBackdrop(event, 'lightboxModal')">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('lightboxModal')">&times;</button>
+      <div style="max-height: 72vh; overflow: hidden;"><img id="lightboxImg" src="" alt="Preview galeri" /></div>
+      <div class="modal-body"><p id="lightboxCaption" style="font-weight: 500; color: var(--burgundy-dark);"></p></div>
+    </div>
+  </div>
+
+  <div id="bookingModal" class="modal" onclick="closeOnBackdrop(event, 'bookingModal')">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('bookingModal')">&times;</button>
+      <div class="modal-body">
+        <span class="section-tag">Janji Temu</span>
+        <h3 style="font-size: 2rem; color: var(--burgundy-dark);">Reservasi Doucher Nail Atelier</h3>
+        <form id="bookingForm" class="form-grid">
+          <input type="text" placeholder="Nama Lengkap" required />
+          <input type="tel" placeholder="Nomor WhatsApp (cth: 0812xxxx)" required />
+          <select id="serviceSelect" required></select>
+
+          <div class="addon-list">
+            <label><input type="checkbox" class="addon-check" value="45000" /> Charm 3D / Pita (+Rp 45.000)</label>
+            <label><input type="checkbox" class="addon-check" value="35000" /> Chrome / Pearl Accent (+Rp 35.000)</label>
+            <label><input type="checkbox" class="addon-check" value="50000" /> Soak-off / Removal (+Rp 50.000)</label>
+          </div>
+
+          <div class="estimate-box">
+            <span>Estimasi Biaya</span>
+            <span id="estimatedPrice">Rp 100.000</span>
+          </div>
+
+          <input type="date" required />
+          <textarea rows="3" placeholder="Catatan desain atau referensi warna..."></textarea>
+          <button type="submit" class="btn btn-primary">Kirim Permintaan Reservasi</button>
+        </form>
+        <p id="bookingStatus" style="margin-top: 12px; color: var(--burgundy); font-weight: 500;"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Konfigurasi harga (mulai dari Rp 100.000)
+    const PRICING = [
+      { id: 'care', name: 'Nail Care (Manicure / Pedicure)', note: 'Perapian kuku & kutikula higienis', price: 100000 },
+      { id: 'treatment', name: 'Nail Treatment', note: 'Strengthening, nutrisi & perbaikan kuku', price: 115000 },
+      { id: 'gel', name: 'Gel Polish', note: 'Warna solid / burgundy glossy tahan lama', price: 135000 },
+      { id: 'art', name: 'Nail Art (Custom & Trendy)', note: 'Motif garis, mutiara, atau aksen emas', price: 185000 },
+      { id: 'extension', name: 'Nail Extension (Gel / Acrylic)', note: 'Pemanjangan kuku presisi & natural', price: 240000 },
+      { id: 'couture', name: 'Atelier 3D Couture Set', note: 'Bunga 3D, pita transparan & chrome', price: 320000 }
+    ];
+
+    const formatIDR = (num) =>
+      new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(num);
+
+    // Render daftar harga
+    const priceListContainer = document.getElementById('priceListContainer');
+    const serviceSelect = document.getElementById('serviceSelect');
+
+    priceListContainer.innerHTML = PRICING.map((item) => `
+      <div class="price-row">
+        <div>
+          <strong>${item.name}</strong>
+          <span>${item.note}</span>
+        </div>
+        <div class="price-amount">Mulai ${formatIDR(item.price)}</div>
+      </div>
+    `).join('');
+
+    serviceSelect.innerHTML =
+      '<option value="">Pilih Layanan</option>' +
+      PRICING.map((item, idx) =>
+        `<option value="${item.price}" ${idx === 0 ? 'selected' : ''}>${item.name} — Mulai ${formatIDR(item.price)}</option>`
+      ).join('');
+
+    // Kalkulator estimasi di modal reservasi
+    const addonChecks = document.querySelectorAll('.addon-check');
+    const estimatedPrice = document.getElementById('estimatedPrice');
+
+    function updateEstimate() {
+      const base = Number(serviceSelect.value || 0);
+      const addons = Array.from(addonChecks)
+        .filter((cb) => cb.checked)
+        .reduce((sum, cb) => sum + Number(cb.value), 0);
+      estimatedPrice.textContent = formatIDR(base + addons);
+    }
+
+    serviceSelect.addEventListener('change', updateEstimate);
+    addonChecks.forEach((cb) => cb.addEventListener('change', updateEstimate));
+    updateEstimate();
+
+    // Filter Galeri
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const galleryItems = document.querySelectorAll('.gallery-item');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+
+        galleryItems.forEach((item) => {
+          const match = filter === 'all' || item.dataset.category === filter;
+          item.classList.toggle('hidden', !match);
+        });
+      });
+    });
+
+    // Lightbox
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+
+    galleryItems.forEach((item) => {
+      item.addEventListener('click', () => {
+        const img = item.querySelector('img');
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightboxCaption.textContent = item.dataset.caption || img.alt;
+        openModal('lightboxModal');
+      });
+    });
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function closeOnBackdrop(event, id) { if (event.target.id === id) closeModal(id); }
+
+    document.getElementById('bookingForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('bookingStatus').textContent =
+        `Permintaan reservasi tercatat (${estimatedPrice.textContent}). Tim Doucher Nail Atelier akan mengonfirmasi jadwal Anda.`;
+      e.target.reset();
+      serviceSelect.value = String(PRICING[0].price);
+      updateEstimate();
+    });
+  </script>
+</body>
+</html>
